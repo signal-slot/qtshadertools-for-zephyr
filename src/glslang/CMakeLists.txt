@@ -51,7 +51,9 @@ qt_internal_extend_target(BundledGlslang_Spirv CONDITION UNIX
 # special case begin
 if(WIN32)
     set(GLSLANG_OSDEP_PATH ../3rdparty/glslang/glslang/OSDependent/Windows)
-elseif(UNIX)
+elseif(UNIX OR CMAKE_SYSTEM_NAME STREQUAL "Zephyr")
+    # Zephyr's POSIX subsystem provides the pthread / clock helpers
+    # glslang's Unix backend uses, so the same source file builds.
     set(GLSLANG_OSDEP_PATH ../3rdparty/glslang/glslang/OSDependent/Unix)
 endif()
 # special case end
