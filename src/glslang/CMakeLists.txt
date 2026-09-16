@@ -40,7 +40,7 @@ qt_internal_extend_target(BundledGlslang_Spirv CONDITION WIN32
         GLSLANG_OSINCLUDE_WIN32
 )
 
-qt_internal_extend_target(BundledGlslang_Spirv CONDITION UNIX
+qt_internal_extend_target(BundledGlslang_Spirv CONDITION UNIX OR ZEPHYR
     DEFINES
         GLSLANG_OSINCLUDE_UNIX
 )
@@ -51,7 +51,7 @@ qt_internal_extend_target(BundledGlslang_Spirv CONDITION UNIX
 # special case begin
 if(WIN32)
     set(GLSLANG_OSDEP_PATH ../3rdparty/glslang/glslang/OSDependent/Windows)
-elseif(UNIX)
+elseif(UNIX OR ZEPHYR)   # Zephyr: CMAKE_SYSTEM_NAME is not UNIX to CMake; the Unix file is plain C++ here
     set(GLSLANG_OSDEP_PATH ../3rdparty/glslang/glslang/OSDependent/Unix)
 endif()
 # special case end
@@ -84,7 +84,7 @@ qt_internal_extend_target(BundledGlslang_Osdependent CONDITION WIN32
 #### Keys ignored in scope 7:.:.:glslang-osdependent.pro:WIN32:
 # GLSLANG_OSDEP_PATH = "$$GLSLANG_PATH/glslang/OSDependent/Windows"
 
-qt_internal_extend_target(BundledGlslang_Osdependent CONDITION UNIX
+qt_internal_extend_target(BundledGlslang_Osdependent CONDITION UNIX OR ZEPHYR
     DEFINES
         GLSLANG_OSINCLUDE_UNIX
 )
@@ -158,7 +158,7 @@ qt_internal_extend_target(BundledGlslang_Glslang CONDITION WIN32
         GLSLANG_OSINCLUDE_WIN32
 )
 
-qt_internal_extend_target(BundledGlslang_Glslang CONDITION UNIX
+qt_internal_extend_target(BundledGlslang_Glslang CONDITION UNIX OR ZEPHYR
     DEFINES
         GLSLANG_OSINCLUDE_UNIX
 )
